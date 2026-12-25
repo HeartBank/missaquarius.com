@@ -2,11 +2,11 @@
 // Caches the page and the icon/manifest at install time; serves from cache
 // when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-com-v11";
+const CACHE = "missaquarius-com-v12";
 const ASSETS = [
     "/",
     "/site.js",
-    "/her-voice.js",
+    "/her-voice.js?v=2",
     "/km/",
     "/sw-register.js",
     "/manifest.webmanifest",

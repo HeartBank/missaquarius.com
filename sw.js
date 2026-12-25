@@ -2,10 +2,11 @@
 // Caches the page and the icon/manifest at install time; serves from cache
 // when available, falls back to network. Bump CACHE on content changes.
 
-const CACHE = "missaquarius-com-v10";
+const CACHE = "missaquarius-com-v11";
 const ASSETS = [
     "/",
     "/site.js",
+    "/her-voice.js",
     "/km/",
     "/sw-register.js",
     "/manifest.webmanifest",
@@ -45,6 +46,8 @@ self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
+    // Her recording goes straight to the network: Safari asks for sound in pieces, which a cache cannot answer.
+    if (url.pathname.endsWith(".m4a")) return;
     event.respondWith(
         caches.match(event.request).then((cached) => {
             if (cached) return cached;

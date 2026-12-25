@@ -1,0 +1,46 @@
+/* The pages made to be read: the privacy policy and the terms of use (2026-12-25). */
+@import url("/look.css?v=1");
+:root { --ground: url("/art/ground-day.svg"); --pic: url("/art/terms-day.svg"); }
+.privacy { --pic: url("/art/privacy-day.svg"); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --ground: url("/art/ground-night.svg"); --pic: url("/art/terms-night.svg"); }
+:root:not([data-theme="light"]) .privacy { --pic: url("/art/privacy-night.svg"); }
+}
+:root[data-theme="dark"] { --ground: url("/art/ground-night.svg"); --pic: url("/art/terms-night.svg"); }
+:root[data-theme="dark"] .privacy { --pic: url("/art/privacy-night.svg"); }
+
+/* the picture, then one column for the words */
+main { display: flex; flex-direction: column; }
+main::before { content: ""; order: -1; flex: none; height: 230px; margin: 12px 0 40px; border-radius: 32px; background: var(--pic) center / cover no-repeat; }
+main > * { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; padding-left: 12px; padding-right: 12px; }
+main > p, .legal-text p, .legal-text ul { font-size: 16px; }
+main > .b-heart { display: none; }
+h1 { font-size: 40px; text-align: center; }
+main > h2, .legal-text h2 { font-size: 20px; line-height: 1.35; margin-top: 40px; margin-bottom: 12px; }
+main > p { line-height: 1.75; margin-bottom: 18px; }
+@media (min-width: 900px) { main::before { height: 380px; margin: 14px 0 56px; border-radius: 40px; } }
+
+main > .links { padding: 24px; }
+
+/* the privacy policy and the terms */
+.legal .crumb { order: -2; position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; min-height: 56px; max-width: none; margin: 8px 0 0; padding: 8px 20px; border-radius: 28px; background: var(--glass-bar); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 24px rgba(30, 40, 70, 0.1); }
+.legal .crumb a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); text-decoration: none; font: 600 20px/1.2 var(--serif); }
+.legal .crumb a::before { content: ""; width: 30px; height: 22px; background: var(--logo); -webkit-mask: var(--waves) center / contain no-repeat; mask: var(--waves) center / contain no-repeat; }
+:root { --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 15 94 70'%3E%3Cpath fill='none' stroke='%23000' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round' d='M9 48L29.5 21L50 48L70.5 21L91 48M9 79L29.5 52L50 79L70.5 52L91 79'/%3E%3C/svg%3E"); }
+.legal .draft-band { background: var(--wash); border-radius: 24px; padding: 16px 24px; font-size: 14px; margin-bottom: 8px; }
+.legal .ai-line { font-size: 14px; color: var(--muted); margin-bottom: 36px; padding: 0 24px; }
+.legal-text h1 { text-align: left; margin-bottom: 12px; }
+.legal-text h1:lang(km) { font-size: 28px; line-height: 1.5; letter-spacing: 0; }
+.legal-text ul { padding-left: 22px; }
+.legal-text li { margin: 6px 0; }
+.legal-text a, .legal-versions a, .draft-note a, main > .links a, footer a { padding: 4px 0; }
+main > .legal-versions, main > .draft-note { font-size: 14px; color: var(--muted); }
+main > .draft-note { margin: 0 auto 32px; }
+main > .legal-versions { margin-top: 32px; margin-bottom: 40px; }
+
+/* the same field at the foot of every page */
+main > footer { width: auto; max-width: none; margin: 48px -12px 0; padding: 0 20px 28px; background: var(--y2); }
+main > footer > .low { background: none; padding: 0; }
+footer::before { content: ""; display: block; height: 250px; margin: 0 -20px 4px; background: var(--ground) center bottom / cover no-repeat, var(--bg); }
+main.legal:not(:has(footer))::after { content: ""; height: 250px; margin: 24px -12px 0; background: var(--ground) center bottom / cover no-repeat; }
+@media (min-width: 900px) { main > footer, main.legal:not(:has(footer))::after { margin: 48px calc(50% - 50vw) 0; } }
